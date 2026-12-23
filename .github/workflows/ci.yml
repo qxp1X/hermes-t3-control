@@ -171,22 +171,22 @@ jobs:
         run: python -B scripts/build_release.py --output-dir dist
       - name: Verify detached checksum
         run: |
-          python -B scripts/verify_release.py dist/hermes-t3-control-1.5.0.tar.gz.sha256
-          python -B scripts/verify_release.py dist/hermes-gateway-continuation-1.5.0.patch.sha256
+          python -B scripts/verify_release.py dist/hermes-t3-control-1.5.1.tar.gz.sha256
+          python -B scripts/verify_release.py dist/hermes-gateway-continuation-1.5.1.patch.sha256
           python -B scripts/verify_release.py dist/install-t3.sh.sha256
       - name: Verify reproducibility and authenticated release source
-        # Candidate builds have fresh checksums. Only the exact signed v1.5.0
+        # Candidate builds have fresh checksums. Only the exact signed v1.5.1
         # source must reproduce its immutable manifest; tag mismatches fail.
         run: python -B -m unittest -v tests.test_release.DeterministicArtifactTests.test_builds_are_byte_identical_and_checksum_is_portable
       - name: Upload release artifacts
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
-          name: hermes-t3-control-1.5.0
+          name: hermes-t3-control-1.5.1
           path: |
-            dist/hermes-t3-control-1.5.0.tar.gz
-            dist/hermes-t3-control-1.5.0.tar.gz.sha256
-            dist/hermes-gateway-continuation-1.5.0.patch
-            dist/hermes-gateway-continuation-1.5.0.patch.sha256
+            dist/hermes-t3-control-1.5.1.tar.gz
+            dist/hermes-t3-control-1.5.1.tar.gz.sha256
+            dist/hermes-gateway-continuation-1.5.1.patch
+            dist/hermes-gateway-continuation-1.5.1.patch.sha256
             dist/install-t3.sh
             dist/install-t3.sh.sha256
           if-no-files-found: error

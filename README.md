@@ -10,13 +10,13 @@ Check on your T3 coding tasks and continue them from Hermes. You can review prog
 
 ## 1. Install
 
-[Download `install-t3.sh`](https://github.com/qxp1X/hermes-t3-control/releases/download/v1.5.0/install-t3.sh), open a Linux terminal in the downloaded file's folder, and run:
+[Download `install-t3.sh`](https://github.com/qxp1X/hermes-t3-control/releases/download/v1.5.1/install-t3.sh), open a Linux terminal in the downloaded file's folder, and run:
 
 ```bash
 bash install-t3.sh
 ```
 
-Installer SHA-256: `dd5d6210c5d78e65925a083b369a5e45e7d1312dd1c2b97fc67b1b059662200e`.
+Installer SHA-256: `6eb37aede6836907a1620a03df69152515954071542f0a925c3e9c197a4f9c58`.
 
 Confirm the Hermes profile shown by the installer.
 
@@ -68,7 +68,7 @@ Hermes should show your T3 tasks and their current progress, or tell you that no
 
 Same-conversation verification and optional Telegram completion notices are experimental and off by default. Ordinary sends require automatic completion and fail before dispatch without the matching host APIs. On stock Hermes, intentionally send without automatic reporting using `completion_policy: "none"`.
 
-Automatic reporting requires a separate patch for one exact Hermes revision. The upstream PR is not merged; installing this plugin alone does not patch Hermes. Follow [Experimental continuation](docs/experimental-continuation.md) to install the matching v1.5.0 host patch.
+Automatic reporting requires a separate patch for one exact Hermes revision. The upstream PR is not merged; installing this plugin alone does not patch Hermes. Follow [Experimental continuation](docs/experimental-continuation.md) to install the matching v1.5.1 host patch.
 
 ## Help and reference
 

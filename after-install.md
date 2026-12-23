@@ -22,4 +22,4 @@ For Desktop or `hermes serve`, run `hermes serve --status`, then fully relaunch 
 
 Full setup and recovery are in the bundled `README.md` and `docs/operations.md`.
 
-The same-session continuation observer is opt-in and needs the matching native host patch plus a live authenticated consumer. Version 1.5.0 automatically registers one result report for ordinary `t3_thread_send`, or fails before dispatch. Use `completion_policy: "none"` only for an intentional unwatched send. No per-task binding or credential setup is needed. See `docs/experimental-continuation.md`. The upstream host PR is not merged.
+The same-session continuation observer is opt-in and needs the matching native host patch plus a live authenticated consumer. Version 1.5.1 automatically registers one result report for ordinary `t3_thread_send`, or fails before dispatch. Use `completion_policy: "none"` only for an intentional unwatched send. No per-task binding or credential setup is needed. See `docs/experimental-continuation.md`. The upstream host PR is not merged.
