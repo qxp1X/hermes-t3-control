@@ -25,7 +25,7 @@ def _run_installer(
     *,
     answer: str = "y\n",
     tag_type: str = "tag",
-    tag_name: str = "v1.5.0",
+    tag_name: str = "v1.5.1",
     signature: str = PINNED_SIGNER,
     revision: str = REVISION,
     revision_status: int = 0,
@@ -165,7 +165,7 @@ class ReadmeContractTests(unittest.TestCase):
         ):
             with self.subTest(heading=heading):
                 self.assertIn(heading, README)
-        self.assertIn("v1.5.0/install-t3.sh", README)
+        self.assertIn("v1.5.1/install-t3.sh", README)
         self.assertEqual(README.count("bash install-t3.sh"), 1)
         self.assertIn("> Show my T3 threads.", README)
         self.assertNotIn("/dev/fd", README)
@@ -193,38 +193,42 @@ class ReadmeContractTests(unittest.TestCase):
 
     def test_installer_retains_the_signed_disabled_validation_boundary(self) -> None:
         for required in (
-            "refs/tags/v1.5.0:refs/tags/v1.5.0",
-            "cat-file -t refs/tags/v1.5.0",
-            "for-each-ref --format='%(tag)' refs/tags/v1.5.0",
-            "verify-tag --raw v1.5.0",
+            "refs/tags/v1.5.1:refs/tags/v1.5.1",
+            "cat-file -t refs/tags/v1.5.1",
+            "for-each-ref --format='%(tag)' refs/tags/v1.5.1",
+            "verify-tag --raw v1.5.1",
             PINNED_SIGNER,
             "plugins.scan_on_install true",
             "--no-enable",
             "plugins doctor hermes-t3-control --ci",
             "--no-allow-tool-override",
             "plugins list --user --enabled --json",
-            "v1.5.0^{commit}",
+            "v1.5.1^{commit}",
         ):
             with self.subTest(required=required):
                 self.assertIn(required, INSTALLER)
+        self.assertEqual(
+            set(re.findall(r"[\w.-]+/hermes-t3-control\b", INSTALLER)),
+            {"qxp1X/hermes-t3-control"},
+        )
         self.assertNotIn("--force", INSTALLER)
         self.assertNotIn("gateway restart", INSTALLER)
         self.assertNotIn("plugins remove", INSTALLER)
 
     def test_downloadable_assets_are_authenticated_by_signed_source(self) -> None:
         for guide in (OPERATIONS, EXPERIMENTAL):
-            self.assertIn("verify-tag --raw v1.5.0", guide)
-            self.assertIn("for-each-ref --format='%(tag)' refs/tags/v1.5.0", guide)
+            self.assertIn("verify-tag --raw v1.5.1", guide)
+            self.assertIn("for-each-ref --format='%(tag)' refs/tags/v1.5.1", guide)
             self.assertIn(PINNED_SIGNER, guide)
-            self.assertIn("release/v1.5.0.sha256", guide)
+            self.assertIn("release/v1.5.1.sha256", guide)
             self.assertIn("--proto '=https'", guide)
             self.assertIn("cmp --", guide)
-        self.assertIn("hermes-t3-control-1.5.0.tar.gz", OPERATIONS)
+        self.assertIn("hermes-t3-control-1.5.1.tar.gz", OPERATIONS)
         self.assertIn("install-t3.sh.sha256", OPERATIONS)
         self.assertIn('$RELEASE_REF:scripts/install-signed.sh', OPERATIONS)
-        self.assertIn("hermes-gateway-continuation-1.5.0.patch", EXPERIMENTAL)
-        self.assertIn("v1.5.0^{commit}", OPERATIONS)
-        self.assertIn("v1.5.0^{commit}", EXPERIMENTAL)
+        self.assertIn("hermes-gateway-continuation-1.5.1.patch", EXPERIMENTAL)
+        self.assertIn("v1.5.1^{commit}", OPERATIONS)
+        self.assertIn("v1.5.1^{commit}", EXPERIMENTAL)
 
     def test_experimental_manual_patch_contract_is_exact(self) -> None:
         self.assertIn(EXACT_BASE, EXPERIMENTAL)
@@ -275,13 +279,13 @@ class InstallerBehaviorTests(unittest.TestCase):
             [
                 "config path",
                 "config get plugins.scan_on_install --json",
-                f"plugins install thetasigmaio/hermes-t3-control --ref {REVISION} --no-enable",
+                f"plugins install qxp1X/hermes-t3-control --ref {REVISION} --no-enable",
                 "plugins doctor hermes-t3-control --ci",
                 "plugins enable hermes-t3-control --no-allow-tool-override",
                 "plugins list --user --enabled --json",
             ],
         )
-        self.assertIn("Hermes T3 Control 1.5.0 is installed and enabled.", result.stdout)
+        self.assertIn("Hermes T3 Control 1.5.1 is installed and enabled.", result.stdout)
 
     def test_decline_stops_before_git_or_mutation(self) -> None:
         result, calls, git_calls = _run_installer(answer="n\n")
@@ -299,7 +303,7 @@ class InstallerBehaviorTests(unittest.TestCase):
         result, calls, git_calls = _run_installer(tag_name="v1.3.0")
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(calls, ["config path"])
-        self.assertTrue(any("verify-tag --raw v1.5.0" in call for call in git_calls))
+        self.assertTrue(any("verify-tag --raw v1.5.1" in call for call in git_calls))
         self.assertIn("tag name did not match", result.stderr)
 
     def test_noncommit_tag_target_stops_before_config_mutation(self) -> None:
@@ -307,11 +311,11 @@ class InstallerBehaviorTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(calls, ["config path"])
         self.assertTrue(
-            any("rev-parse --verify v1.5.0^{commit}" in call for call in git_calls)
+            any("rev-parse --verify v1.5.1^{commit}" in call for call in git_calls)
         )
 
     def test_install_failure_preserves_preexisting_plugin_and_restores_scan(self) -> None:
-        install = f"plugins install thetasigmaio/hermes-t3-control --ref {REVISION} --no-enable"
+        install = f"plugins install qxp1X/hermes-t3-control --ref {REVISION} --no-enable"
         result, calls, _ = _run_installer(fail_action=install, scan_setting="false")
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("config set plugins.scan_on_install false", calls)
@@ -348,7 +352,7 @@ class InstallerBehaviorTests(unittest.TestCase):
         self.assertNotIn("config unset plugins.scan_on_install", calls)
 
     def test_unset_scan_setting_is_restored_after_install_failure(self) -> None:
-        install = f"plugins install thetasigmaio/hermes-t3-control --ref {REVISION} --no-enable"
+        install = f"plugins install qxp1X/hermes-t3-control --ref {REVISION} --no-enable"
         result, calls, _ = _run_installer(
             scan_setting="unset", fail_action=install
         )

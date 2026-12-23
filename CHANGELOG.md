@@ -2,6 +2,14 @@
 
 All notable changes to Hermes T3 Control are documented in this file.
 
+## [1.5.1] - 2026-12-23
+
+- The signed installer now fetches the release and installs the plugin from the
+  renamed GitHub account, `qxp1X/hermes-t3-control`. Signature, exact-commit and
+  scan checks are unchanged.
+- Documentation, manifest and release links use the same address. Plugin code
+  and the experimental host patch are identical to 1.5.0.
+
 ## [1.5.0] - 2026-09-13
 
 - Make ordinary sends register automatic completion before dispatch, with an
@@ -143,14 +151,15 @@ All notable changes to Hermes T3 Control are documented in this file.
 - Rejects active-token reflection in request targets or mutation data before any HTTP request.
 - Publishes release artifacts through owner-private, inode-bound no-follow staging and rejects unsafe directories, links, or special files.
 
-[1.4.0]: https://github.com/thetedotgg/hermes-t3-control/releases/tag/v1.4.0
-[1.3.1]: https://github.com/thetedotgg/hermes-t3-control/releases/tag/v1.3.1
-[1.3.0]: https://github.com/thetedotgg/hermes-t3-control/releases/tag/v1.3.0
-[1.2.3]: https://github.com/thetedotgg/hermes-t3-control/releases/tag/v1.2.3
-[1.2.2]: https://github.com/thetedotgg/hermes-t3-control/releases/tag/v1.2.2
-[1.2.1]: https://github.com/thetedotgg/hermes-t3-control/releases/tag/v1.2.1
-[1.2.0]: https://github.com/thetedotgg/hermes-t3-control/releases/tag/v1.2.0
-[1.1.1]: https://github.com/thetedotgg/hermes-t3-control/releases/tag/v1.1.1
-[1.1.0]: https://github.com/thetedotgg/hermes-t3-control/releases/tag/v1.1.0
+[1.4.0]: https://github.com/qxp1X/hermes-t3-control/releases/tag/v1.4.0
+[1.3.1]: https://github.com/qxp1X/hermes-t3-control/releases/tag/v1.3.1
+[1.3.0]: https://github.com/qxp1X/hermes-t3-control/releases/tag/v1.3.0
+[1.2.3]: https://github.com/qxp1X/hermes-t3-control/releases/tag/v1.2.3
+[1.2.2]: https://github.com/qxp1X/hermes-t3-control/releases/tag/v1.2.2
+[1.2.1]: https://github.com/qxp1X/hermes-t3-control/releases/tag/v1.2.1
+[1.2.0]: https://github.com/qxp1X/hermes-t3-control/releases/tag/v1.2.0
+[1.1.1]: https://github.com/qxp1X/hermes-t3-control/releases/tag/v1.1.1
+[1.1.0]: https://github.com/qxp1X/hermes-t3-control/releases/tag/v1.1.0
 
-[1.5.0]: https://github.com/thetedotgg/hermes-t3-control/releases/tag/v1.5.0
+[1.5.0]: https://github.com/qxp1X/hermes-t3-control/releases/tag/v1.5.0
+[1.5.1]: https://github.com/qxp1X/hermes-t3-control/releases/tag/v1.5.1
